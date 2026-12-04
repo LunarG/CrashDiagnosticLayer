@@ -13739,86 +13739,6 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceShaderBfloat1
     return os;
 }
 
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDevicePortabilitySubsetFeaturesKHR &t) {
-    os << YAML::BeginMap;
-    os << YAML::Key << "sType";
-    // sType -> Field -> VkStructureType
-    os << YAML::Value << t.sType;
-    os << YAML::Key << "pNext";
-    // pNext -> Field -> ConstNextPtr(void)
-    os << YAML::Value << YAML::BeginSeq;
-    PrintNextPtr(os, t.pNext);
-    os << YAML::EndSeq;
-    os << YAML::Key << "constantAlphaColorBlendFactors";
-    // constantAlphaColorBlendFactors -> Field -> VkBool32
-    os << YAML::Value << t.constantAlphaColorBlendFactors;
-    os << YAML::Key << "events";
-    // events -> Field -> VkBool32
-    os << YAML::Value << t.events;
-    os << YAML::Key << "imageViewFormatReinterpretation";
-    // imageViewFormatReinterpretation -> Field -> VkBool32
-    os << YAML::Value << t.imageViewFormatReinterpretation;
-    os << YAML::Key << "imageViewFormatSwizzle";
-    // imageViewFormatSwizzle -> Field -> VkBool32
-    os << YAML::Value << t.imageViewFormatSwizzle;
-    os << YAML::Key << "imageView2DOn3DImage";
-    // imageView2DOn3DImage -> Field -> VkBool32
-    os << YAML::Value << t.imageView2DOn3DImage;
-    os << YAML::Key << "multisampleArrayImage";
-    // multisampleArrayImage -> Field -> VkBool32
-    os << YAML::Value << t.multisampleArrayImage;
-    os << YAML::Key << "mutableComparisonSamplers";
-    // mutableComparisonSamplers -> Field -> VkBool32
-    os << YAML::Value << t.mutableComparisonSamplers;
-    os << YAML::Key << "pointPolygons";
-    // pointPolygons -> Field -> VkBool32
-    os << YAML::Value << t.pointPolygons;
-    os << YAML::Key << "samplerMipLodBias";
-    // samplerMipLodBias -> Field -> VkBool32
-    os << YAML::Value << t.samplerMipLodBias;
-    os << YAML::Key << "separateStencilMaskRef";
-    // separateStencilMaskRef -> Field -> VkBool32
-    os << YAML::Value << t.separateStencilMaskRef;
-    os << YAML::Key << "shaderSampleRateInterpolationFunctions";
-    // shaderSampleRateInterpolationFunctions -> Field -> VkBool32
-    os << YAML::Value << t.shaderSampleRateInterpolationFunctions;
-    os << YAML::Key << "tessellationIsolines";
-    // tessellationIsolines -> Field -> VkBool32
-    os << YAML::Value << t.tessellationIsolines;
-    os << YAML::Key << "tessellationPointMode";
-    // tessellationPointMode -> Field -> VkBool32
-    os << YAML::Value << t.tessellationPointMode;
-    os << YAML::Key << "triangleFans";
-    // triangleFans -> Field -> VkBool32
-    os << YAML::Value << t.triangleFans;
-    os << YAML::Key << "vertexAttributeAccessBeyondStride";
-    // vertexAttributeAccessBeyondStride -> Field -> VkBool32
-    os << YAML::Value << t.vertexAttributeAccessBeyondStride;
-    os << YAML::EndMap;
-    return os;
-}
-#endif  // VK_ENABLE_BETA_EXTENSIONS
-
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDevicePortabilitySubsetPropertiesKHR &t) {
-    os << YAML::BeginMap;
-    os << YAML::Key << "sType";
-    // sType -> Field -> VkStructureType
-    os << YAML::Value << t.sType;
-    os << YAML::Key << "pNext";
-    // pNext -> Field -> ConstNextPtr(void)
-    os << YAML::Value << YAML::BeginSeq;
-    PrintNextPtr(os, t.pNext);
-    os << YAML::EndSeq;
-    os << YAML::Key << "minVertexInputBindingStrideAlignment";
-    // minVertexInputBindingStrideAlignment -> Field -> uint32_t
-    os << YAML::Value << t.minVertexInputBindingStrideAlignment;
-    os << YAML::EndMap;
-    return os;
-}
-#endif  // VK_ENABLE_BETA_EXTENSIONS
-
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceShaderClockFeaturesKHR &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
@@ -32410,7 +32330,7 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceRayTracingInv
     return os;
 }
 
-YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceCooperativeVectorPropertiesNV &t) {
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceCooperativeVectorPropertiesEXT &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
     // sType -> Field -> VkStructureType
@@ -32456,7 +32376,7 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceCooperativeVe
     return os;
 }
 
-YAML::Emitter &operator<<(YAML::Emitter &os, const VkCooperativeVectorPropertiesNV &t) {
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkCooperativeVectorPropertiesEXT &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
     // sType -> Field -> VkStructureType
@@ -32488,7 +32408,7 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkCooperativeVectorProperties
     return os;
 }
 
-YAML::Emitter &operator<<(YAML::Emitter &os, const VkConvertCooperativeVectorMatrixInfoNV &t) {
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkConvertCooperativeVectorMatrixInfoEXT &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
     // sType -> Field -> VkStructureType
@@ -32527,13 +32447,13 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkConvertCooperativeVectorMat
     // numColumns -> Field -> uint32_t
     os << YAML::Value << t.numColumns;
     os << YAML::Key << "srcLayout";
-    // srcLayout -> Field -> VkCooperativeVectorMatrixLayoutNV
+    // srcLayout -> Field -> VkCooperativeVectorMatrixLayoutEXT
     os << YAML::Value << t.srcLayout;
     os << YAML::Key << "srcStride";
     // srcStride -> Field -> size_t
     os << YAML::Value << t.srcStride;
     os << YAML::Key << "dstLayout";
-    // dstLayout -> Field -> VkCooperativeVectorMatrixLayoutNV
+    // dstLayout -> Field -> VkCooperativeVectorMatrixLayoutEXT
     os << YAML::Value << t.dstLayout;
     os << YAML::Key << "dstStride";
     // dstStride -> Field -> size_t
@@ -37319,6 +37239,23 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkDataGraphPipelineSessionNeu
     return os;
 }
 
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "externalSemaphoreDrmSyncobj";
+    // externalSemaphoreDrmSyncobj -> Field -> VkBool32
+    os << YAML::Value << t.externalSemaphoreDrmSyncobj;
+    os << YAML::EndMap;
+    return os;
+}
+
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
@@ -37400,6 +37337,46 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceCooperativeMa
     os << YAML::Key << "cooperativeMatrixDecodeVector";
     // cooperativeMatrixDecodeVector -> Field -> VkBool32
     os << YAML::Value << t.cooperativeMatrixDecodeVector;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceCooperativeVectorFeaturesEXT &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "cooperativeVector";
+    // cooperativeVector -> Field -> VkBool32
+    os << YAML::Value << t.cooperativeVector;
+    os << YAML::Key << "cooperativeVectorTraining";
+    // cooperativeVectorTraining -> Field -> VkBool32
+    os << YAML::Value << t.cooperativeVectorTraining;
+    os << YAML::Key << "cooperativeVectorRobustBufferAccess";
+    // cooperativeVectorRobustBufferAccess -> Field -> VkBool32
+    os << YAML::Value << t.cooperativeVectorRobustBufferAccess;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "shaderEarlyAndLateFragmentTests";
+    // shaderEarlyAndLateFragmentTests -> Field -> VkBool32
+    os << YAML::Value << t.shaderEarlyAndLateFragmentTests;
     os << YAML::EndMap;
     return os;
 }
@@ -37493,6 +37470,46 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkBufferDeviceAddressAlignmen
     os << YAML::Key << "alignment";
     // alignment -> Field -> uint32_t
     os << YAML::Value << t.alignment;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "ycbcrImageMipmaps";
+    // ycbcrImageMipmaps -> Field -> VkBool32
+    os << YAML::Value << t.ycbcrImageMipmaps;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkYcbcrImageMipmapsImageFormatPropertiesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "multiLevelViews";
+    // multiLevelViews -> Field -> VkBool32
+    os << YAML::Value << t.multiLevelViews;
+    os << YAML::Key << "multiLevelYcbcrConversion";
+    // multiLevelYcbcrConversion -> Field -> VkBool32
+    os << YAML::Value << t.multiLevelYcbcrConversion;
+    os << YAML::Key << "preciseLevelDimensions";
+    // preciseLevelDimensions -> Field -> VkBool32
+    os << YAML::Value << t.preciseLevelDimensions;
     os << YAML::EndMap;
     return os;
 }
@@ -39636,16 +39653,6 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR:
             os << *reinterpret_cast<const VkPhysicalDeviceShaderBfloat16FeaturesKHR *>(pStruct);
             break;
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR:
-            os << *reinterpret_cast<const VkPhysicalDevicePortabilitySubsetFeaturesKHR *>(pStruct);
-            break;
-#endif  // VK_ENABLE_BETA_EXTENSIONS
-#ifdef VK_ENABLE_BETA_EXTENSIONS
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR:
-            os << *reinterpret_cast<const VkPhysicalDevicePortabilitySubsetPropertiesKHR *>(pStruct);
-            break;
-#endif  // VK_ENABLE_BETA_EXTENSIONS
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR:
             os << *reinterpret_cast<const VkPhysicalDeviceShaderClockFeaturesKHR *>(pStruct);
             break;
@@ -41811,17 +41818,17 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_INVOCATION_REORDER_FEATURES_NV:
             os << *reinterpret_cast<const VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV *>(pStruct);
             break;
-        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV:
-            os << *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorPropertiesNV *>(pStruct);
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT:
+            os << *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorPropertiesEXT *>(pStruct);
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV:
             os << *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorFeaturesNV *>(pStruct);
             break;
-        case VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV:
-            os << *reinterpret_cast<const VkCooperativeVectorPropertiesNV *>(pStruct);
+        case VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT:
+            os << *reinterpret_cast<const VkCooperativeVectorPropertiesEXT *>(pStruct);
             break;
-        case VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV:
-            os << *reinterpret_cast<const VkConvertCooperativeVectorMatrixInfoNV *>(pStruct);
+        case VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT:
+            os << *reinterpret_cast<const VkConvertCooperativeVectorMatrixInfoEXT *>(pStruct);
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_SPARSE_ADDRESS_SPACE_FEATURES_NV:
             os << *reinterpret_cast<const VkPhysicalDeviceExtendedSparseAddressSpaceFeaturesNV *>(pStruct);
@@ -42388,6 +42395,9 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
         case VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM:
             os << *reinterpret_cast<const VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM *>(pStruct);
             break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT:
+            os << *reinterpret_cast<const VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT *>(pStruct);
+            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT:
             os << *reinterpret_cast<const VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT *>(pStruct);
             break;
@@ -42402,6 +42412,12 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV:
             os << *reinterpret_cast<const VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT:
+            os << *reinterpret_cast<const VkPhysicalDeviceCooperativeVectorFeaturesEXT *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT:
+            os << *reinterpret_cast<const VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT *>(pStruct);
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV:
             os << *reinterpret_cast<const VkPhysicalDevicePrivateDataBaseHandleFeaturesNV *>(pStruct);
@@ -42419,6 +42435,12 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
             break;
         case VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE:
             os << *reinterpret_cast<const VkBufferDeviceAddressAlignmentAllocateInfoVALVE *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV:
+            os << *reinterpret_cast<const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
+            os << *reinterpret_cast<const VkYcbcrImageMipmapsImageFormatPropertiesNV *>(pStruct);
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
             os << *reinterpret_cast<const VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE *>(pStruct);

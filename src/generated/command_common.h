@@ -339,6 +339,7 @@ struct Command {
         kCmdOpticalFlowExecuteNV,
         kCmdBindShadersEXT,
         kCmdSetDepthClampRangeEXT,
+        kCmdConvertCooperativeVectorMatrixEXT,
         kCmdConvertCooperativeVectorMatrixNV,
         kCmdDispatchDataGraphARM,
         kCmdSetAttachmentFeedbackLoopEnableEXT,
@@ -2227,10 +2228,16 @@ struct CmdSetDepthClampRangeEXTArgs {
     const VkDepthClampRangeEXT* pDepthClampRange;
 };
 
+struct CmdConvertCooperativeVectorMatrixEXTArgs {
+    VkCommandBuffer commandBuffer;
+    uint32_t infoCount;
+    const VkConvertCooperativeVectorMatrixInfoEXT* pInfos;
+};
+
 struct CmdConvertCooperativeVectorMatrixNVArgs {
     VkCommandBuffer commandBuffer;
     uint32_t infoCount;
-    const VkConvertCooperativeVectorMatrixInfoNV* pInfos;
+    const VkConvertCooperativeVectorMatrixInfoEXT* pInfos;
 };
 
 struct CmdDispatchDataGraphARMArgs {

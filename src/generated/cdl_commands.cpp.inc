@@ -3230,13 +3230,24 @@ void Context::PostCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDept
     p_cmd->PostCmdSetDepthClampRangeEXT(commandBuffer, depthClampMode, pDepthClampRange);
 }
 
+void Context::PreCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                      const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    auto p_cmd = crash_diagnostic_layer::GetCommandBuffer(commandBuffer);
+    p_cmd->PreCmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+}
+void Context::PostCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                       const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    auto p_cmd = crash_diagnostic_layer::GetCommandBuffer(commandBuffer);
+    p_cmd->PostCmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+}
+
 void Context::PreCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                     const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+                                                     const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     auto p_cmd = crash_diagnostic_layer::GetCommandBuffer(commandBuffer);
     p_cmd->PreCmdConvertCooperativeVectorMatrixNV(commandBuffer, infoCount, pInfos);
 }
 void Context::PostCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                      const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+                                                      const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     auto p_cmd = crash_diagnostic_layer::GetCommandBuffer(commandBuffer);
     p_cmd->PostCmdConvertCooperativeVectorMatrixNV(commandBuffer, infoCount, pInfos);
 }

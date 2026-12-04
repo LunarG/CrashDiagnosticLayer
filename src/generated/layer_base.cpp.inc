@@ -4667,8 +4667,21 @@ static VKAPI_ATTR void VKAPI_CALL InterceptCmdSetDepthClampRangeEXT(VkCommandBuf
     layer_data->interceptor->PostCmdSetDepthClampRangeEXT(commandBuffer, depthClampMode, pDepthClampRange);
 }
 
+static VKAPI_ATTR void VKAPI_CALL InterceptCmdConvertCooperativeVectorMatrixEXT(
+    VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    auto layer_data = GetDeviceLayerData(DataKey(commandBuffer));
+    layer_data->interceptor->PreCmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+
+    PFN_vkCmdConvertCooperativeVectorMatrixEXT pfn = layer_data->dispatch_table.CmdConvertCooperativeVectorMatrixEXT;
+    if (pfn != nullptr) {
+        pfn(commandBuffer, infoCount, pInfos);
+    }
+
+    layer_data->interceptor->PostCmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+}
+
 static VKAPI_ATTR void VKAPI_CALL InterceptCmdConvertCooperativeVectorMatrixNV(
-    VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+    VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     auto layer_data = GetDeviceLayerData(DataKey(commandBuffer));
     layer_data->interceptor->PreCmdConvertCooperativeVectorMatrixNV(commandBuffer, infoCount, pInfos);
 
@@ -5450,6 +5463,8 @@ const std::unordered_map<std::string, function_data>& GetNameToFuncPtrMap() {
         {"vkCmdOpticalFlowExecuteNV", {kFuncTypeDev, (void*)InterceptCmdOpticalFlowExecuteNV}},
         {"vkCmdBindShadersEXT", {kFuncTypeDev, (void*)InterceptCmdBindShadersEXT}},
         {"vkCmdSetDepthClampRangeEXT", {kFuncTypeDev, (void*)InterceptCmdSetDepthClampRangeEXT}},
+        {"vkCmdConvertCooperativeVectorMatrixEXT",
+         {kFuncTypeDev, (void*)InterceptCmdConvertCooperativeVectorMatrixEXT}},
         {"vkCmdConvertCooperativeVectorMatrixNV", {kFuncTypeDev, (void*)InterceptCmdConvertCooperativeVectorMatrixNV}},
         {"vkCmdDispatchDataGraphARM", {kFuncTypeDev, (void*)InterceptCmdDispatchDataGraphARM}},
         {"vkCmdSetAttachmentFeedbackLoopEnableEXT",

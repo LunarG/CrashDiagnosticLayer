@@ -276,6 +276,8 @@ void InitInstanceDispatchTable(VkInstance instance, PFN_vkGetInstanceProcAddr pa
         instance, "vkGetPhysicalDeviceExternalTensorPropertiesARM");
     dt->GetPhysicalDeviceOpticalFlowImageFormatsNV =
         (PFN_vkGetPhysicalDeviceOpticalFlowImageFormatsNV)pa(instance, "vkGetPhysicalDeviceOpticalFlowImageFormatsNV");
+    dt->GetPhysicalDeviceCooperativeVectorPropertiesEXT = (PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT)pa(
+        instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT");
     dt->GetPhysicalDeviceCooperativeVectorPropertiesNV = (PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV)pa(
         instance, "vkGetPhysicalDeviceCooperativeVectorPropertiesNV");
     dt->GetPhysicalDeviceQueueFamilyDataGraphPropertiesARM =
@@ -1214,8 +1216,12 @@ void InitDeviceDispatchTable(VkDevice device, PFN_vkGetDeviceProcAddr pa, Device
         (PFN_vkGetFramebufferTilePropertiesQCOM)pa(device, "vkGetFramebufferTilePropertiesQCOM");
     dt->GetDynamicRenderingTilePropertiesQCOM =
         (PFN_vkGetDynamicRenderingTilePropertiesQCOM)pa(device, "vkGetDynamicRenderingTilePropertiesQCOM");
+    dt->ConvertCooperativeVectorMatrixEXT =
+        (PFN_vkConvertCooperativeVectorMatrixEXT)pa(device, "vkConvertCooperativeVectorMatrixEXT");
     dt->ConvertCooperativeVectorMatrixNV =
         (PFN_vkConvertCooperativeVectorMatrixNV)pa(device, "vkConvertCooperativeVectorMatrixNV");
+    dt->CmdConvertCooperativeVectorMatrixEXT =
+        (PFN_vkCmdConvertCooperativeVectorMatrixEXT)pa(device, "vkCmdConvertCooperativeVectorMatrixEXT");
     dt->CmdConvertCooperativeVectorMatrixNV =
         (PFN_vkCmdConvertCooperativeVectorMatrixNV)pa(device, "vkCmdConvertCooperativeVectorMatrixNV");
     dt->SetLatencySleepModeNV = (PFN_vkSetLatencySleepModeNV)pa(device, "vkSetLatencySleepModeNV");

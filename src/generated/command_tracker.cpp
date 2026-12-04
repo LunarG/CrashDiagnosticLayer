@@ -3024,8 +3024,18 @@ void CommandTracker::CmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkD
     commands_.push_back(cmd);
 }
 
+void CommandTracker::CmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                          const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    Command cmd{};
+    cmd.type = Command::Type::kCmdConvertCooperativeVectorMatrixEXT;
+    cmd.id = static_cast<uint32_t>(commands_.size()) + 1;
+    cmd.labels = labels_;
+    cmd.parameters = recorder_.RecordCmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+    commands_.push_back(cmd);
+}
+
 void CommandTracker::CmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                         const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+                                                         const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     Command cmd{};
     cmd.type = Command::Type::kCmdConvertCooperativeVectorMatrixNV;
     cmd.id = static_cast<uint32_t>(commands_.size()) + 1;

@@ -1383,10 +1383,15 @@ void PreCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthClampMode
 void PostCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthClampModeEXT depthClampMode,
                                   const VkDepthClampRangeEXT* pDepthClampRange) override;
 
+void PreCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                             const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) override;
+void PostCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                              const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) override;
+
 void PreCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                            const VkConvertCooperativeVectorMatrixInfoNV* pInfos) override;
+                                            const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) override;
 void PostCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                             const VkConvertCooperativeVectorMatrixInfoNV* pInfos) override;
+                                             const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) override;
 
 void PreCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, VkDataGraphPipelineSessionARM session,
                                 const VkDataGraphPipelineDispatchInfoARM* pInfo) override;

@@ -821,8 +821,11 @@ class CommandTracker {
     void CmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthClampModeEXT depthClampMode,
                                   const VkDepthClampRangeEXT* pDepthClampRange);
 
+    void CmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                              const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
+
     void CmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                             const VkConvertCooperativeVectorMatrixInfoNV* pInfos);
+                                             const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
 
     void CmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, VkDataGraphPipelineSessionARM session,
                                  const VkDataGraphPipelineDispatchInfoARM* pInfo);
