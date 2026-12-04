@@ -2958,13 +2958,23 @@ void CommandBuffer::PostCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, 
     if (instrument_all_commands_) WriteCommandEndCheckpoint(tracker_.GetCommands().back().id);
 }
 
+void CommandBuffer::PreCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                            const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    tracker_.CmdConvertCooperativeVectorMatrixEXT(commandBuffer, infoCount, pInfos);
+    if (instrument_all_commands_) WriteCommandBeginCheckpoint(tracker_.GetCommands().back().id);
+}
+void CommandBuffer::PostCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                             const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    if (instrument_all_commands_) WriteCommandEndCheckpoint(tracker_.GetCommands().back().id);
+}
+
 void CommandBuffer::PreCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                           const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+                                                           const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     tracker_.CmdConvertCooperativeVectorMatrixNV(commandBuffer, infoCount, pInfos);
     if (instrument_all_commands_) WriteCommandBeginCheckpoint(tracker_.GetCommands().back().id);
 }
 void CommandBuffer::PostCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                            const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+                                                            const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     if (instrument_all_commands_) WriteCommandEndCheckpoint(tracker_.GetCommands().back().id);
 }
 

@@ -1025,8 +1025,11 @@ class CommandRecorder {
                                                                  VkDepthClampModeEXT depthClampMode,
                                                                  const VkDepthClampRangeEXT* pDepthClampRange);
 
+    CmdConvertCooperativeVectorMatrixEXTArgs* RecordCmdConvertCooperativeVectorMatrixEXT(
+        VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
+
     CmdConvertCooperativeVectorMatrixNVArgs* RecordCmdConvertCooperativeVectorMatrixNV(
-        VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoNV* pInfos);
+        VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
 
     CmdDispatchDataGraphARMArgs* RecordCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer,
                                                                VkDataGraphPipelineSessionARM session,

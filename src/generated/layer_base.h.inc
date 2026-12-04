@@ -2021,11 +2021,17 @@ virtual void PreCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthC
 virtual void PostCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthClampModeEXT depthClampMode,
                                           const VkDepthClampRangeEXT* pDepthClampRange) {}
 
+virtual void PreCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                     const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {}
+
+virtual void PostCmdConvertCooperativeVectorMatrixEXT(VkCommandBuffer commandBuffer, uint32_t infoCount,
+                                                      const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {}
+
 virtual void PreCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                    const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {}
+                                                    const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {}
 
 virtual void PostCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount,
-                                                     const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {}
+                                                     const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {}
 
 virtual void PreCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, VkDataGraphPipelineSessionARM session,
                                         const VkDataGraphPipelineDispatchInfoARM* pInfo) {}

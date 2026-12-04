@@ -413,8 +413,8 @@ template <>
 VkDepthClampRangeEXT* CommandRecorder::CopyArray<VkDepthClampRangeEXT>(const VkDepthClampRangeEXT* src,
                                                                        size_t start_index, size_t count);
 template <>
-VkConvertCooperativeVectorMatrixInfoNV* CommandRecorder::CopyArray<VkConvertCooperativeVectorMatrixInfoNV>(
-    const VkConvertCooperativeVectorMatrixInfoNV* src, size_t start_index, size_t count);
+VkConvertCooperativeVectorMatrixInfoEXT* CommandRecorder::CopyArray<VkConvertCooperativeVectorMatrixInfoEXT>(
+    const VkConvertCooperativeVectorMatrixInfoEXT* src, size_t start_index, size_t count);
 template <>
 VkDataGraphPipelineDispatchInfoARM* CommandRecorder::CopyArray<VkDataGraphPipelineDispatchInfoARM>(
     const VkDataGraphPipelineDispatchInfoARM* src, size_t start_index, size_t count);
@@ -2561,10 +2561,10 @@ VkDepthClampRangeEXT* CommandRecorder::CopyArray<VkDepthClampRangeEXT>(const VkD
 }
 
 template <>
-VkConvertCooperativeVectorMatrixInfoNV* CommandRecorder::CopyArray<VkConvertCooperativeVectorMatrixInfoNV>(
-    const VkConvertCooperativeVectorMatrixInfoNV* src, size_t start_index, size_t count) {
-    auto ptr = reinterpret_cast<VkConvertCooperativeVectorMatrixInfoNV*>(
-        m_allocator.Alloc(sizeof(VkConvertCooperativeVectorMatrixInfoNV) * count));
+VkConvertCooperativeVectorMatrixInfoEXT* CommandRecorder::CopyArray<VkConvertCooperativeVectorMatrixInfoEXT>(
+    const VkConvertCooperativeVectorMatrixInfoEXT* src, size_t start_index, size_t count) {
+    auto ptr = reinterpret_cast<VkConvertCooperativeVectorMatrixInfoEXT*>(
+        m_allocator.Alloc(sizeof(VkConvertCooperativeVectorMatrixInfoEXT) * count));
     for (uint64_t i = 0; i < count; ++i) {
         ptr[i].sType = src[start_index + i].sType;
         ptr[i].pNext = nullptr;  // pNext deep copy not implemented
@@ -6177,8 +6177,19 @@ CmdSetDepthClampRangeEXTArgs* CommandRecorder::RecordCmdSetDepthClampRangeEXT(
     return args;
 }
 
+CmdConvertCooperativeVectorMatrixEXTArgs* CommandRecorder::RecordCmdConvertCooperativeVectorMatrixEXT(
+    VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
+    auto* args = Alloc<CmdConvertCooperativeVectorMatrixEXTArgs>();
+    args->commandBuffer = commandBuffer;
+    args->infoCount = infoCount;
+    if (pInfos) {
+        args->pInfos = CopyArray(pInfos, static_cast<size_t>(0U), static_cast<size_t>(infoCount));
+    }
+    return args;
+}
+
 CmdConvertCooperativeVectorMatrixNVArgs* CommandRecorder::RecordCmdConvertCooperativeVectorMatrixNV(
-    VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoNV* pInfos) {
+    VkCommandBuffer commandBuffer, uint32_t infoCount, const VkConvertCooperativeVectorMatrixInfoEXT* pInfos) {
     auto* args = Alloc<CmdConvertCooperativeVectorMatrixNVArgs>();
     args->commandBuffer = commandBuffer;
     args->infoCount = infoCount;

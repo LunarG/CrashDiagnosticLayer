@@ -627,6 +627,8 @@ const char *Command::GetCommandName(const Command &cmd) {
             return "vkCmdBindShadersEXT";
         case Command::Type::kCmdSetDepthClampRangeEXT:
             return "vkCmdSetDepthClampRangeEXT";
+        case Command::Type::kCmdConvertCooperativeVectorMatrixEXT:
+            return "vkCmdConvertCooperativeVectorMatrixEXT";
         case Command::Type::kCmdConvertCooperativeVectorMatrixNV:
             return "vkCmdConvertCooperativeVectorMatrixNV";
         case Command::Type::kCmdDispatchDataGraphARM:

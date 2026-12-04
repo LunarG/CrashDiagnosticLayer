@@ -4479,19 +4479,41 @@ void CommandPrinter::PrintCmdSetDepthClampRangeEXTArgs(YAML::Emitter &os, const 
     }
 }
 
+void CommandPrinter::PrintCmdConvertCooperativeVectorMatrixEXTArgs(
+    YAML::Emitter &os, const CmdConvertCooperativeVectorMatrixEXTArgs &args) {
+    os << YAML::Key << "infoCount";
+    // infoCount -> Field -> uint32_t
+    os << YAML::Value << args.infoCount;
+    os << YAML::Key << "pInfos";
+    // pInfos -> Field -> ConstDynamicArray(VkConvertCooperativeVectorMatrixInfoEXT)
+    if (args.infoCount == 0) {
+        os << YAML::Value << "nullptr";
+    } else {
+        os << YAML::Value;
+        {
+            os << YAML::Comment("VkConvertCooperativeVectorMatrixInfoEXT");
+            os << YAML::BeginSeq;
+            for (uint64_t i = 0; i < uint64_t(args.infoCount); ++i) {
+                os << args.pInfos[i];
+            }  // for i
+            os << YAML::EndSeq;
+        }
+    }
+}
+
 void CommandPrinter::PrintCmdConvertCooperativeVectorMatrixNVArgs(YAML::Emitter &os,
                                                                   const CmdConvertCooperativeVectorMatrixNVArgs &args) {
     os << YAML::Key << "infoCount";
     // infoCount -> Field -> uint32_t
     os << YAML::Value << args.infoCount;
     os << YAML::Key << "pInfos";
-    // pInfos -> Field -> ConstDynamicArray(VkConvertCooperativeVectorMatrixInfoNV)
+    // pInfos -> Field -> ConstDynamicArray(VkConvertCooperativeVectorMatrixInfoEXT)
     if (args.infoCount == 0) {
         os << YAML::Value << "nullptr";
     } else {
         os << YAML::Value;
         {
-            os << YAML::Comment("VkConvertCooperativeVectorMatrixInfoNV");
+            os << YAML::Comment("VkConvertCooperativeVectorMatrixInfoEXT");
             os << YAML::BeginSeq;
             for (uint64_t i = 0; i < uint64_t(args.infoCount); ++i) {
                 os << args.pInfos[i];
@@ -7008,6 +7030,13 @@ void CommandPrinter::PrintCommandParameters(YAML::Emitter &os, const Command &cm
             if (cmd.parameters) {
                 auto args = reinterpret_cast<CmdSetDepthClampRangeEXTArgs *>(cmd.parameters);
                 PrintCmdSetDepthClampRangeEXTArgs(os, *args);
+            }
+            break;
+
+        case Command::Type::kCmdConvertCooperativeVectorMatrixEXT:
+            if (cmd.parameters) {
+                auto args = reinterpret_cast<CmdConvertCooperativeVectorMatrixEXTArgs *>(cmd.parameters);
+                PrintCmdConvertCooperativeVectorMatrixEXTArgs(os, *args);
             }
             break;
 

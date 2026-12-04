@@ -1175,8 +1175,8 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkRayTracingInvocationReorder
     return os;
 }
 
-YAML::Emitter &operator<<(YAML::Emitter &os, const VkCooperativeVectorMatrixLayoutNV &t) {
-    os << string_VkCooperativeVectorMatrixLayoutNV(t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkCooperativeVectorMatrixLayoutEXT &t) {
+    os << string_VkCooperativeVectorMatrixLayoutEXT(t);
     return os;
 }
 
