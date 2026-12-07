@@ -32,7 +32,7 @@
             "sub_dir": "SPIRV-Headers",
             "build_dir": "SPIRV-Headers/build",
             "install_dir": "SPIRV-Headers/build/install",
-            "commit": "496543121ce6419f23d6fa5d7194ba66c36212d2"
+            "commit": "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
         },
         {
             "name": "yaml-cpp",
@@ -64,7 +64,7 @@
             "sub_dir": "glslang",
             "build_dir": "glslang/build",
             "install_dir": "glslang/build/install",
-            "commit": "e1b562a8bed273a02f30b59b66a5d499793cede5",
+            "commit": "d1af4663be4afac702c852479b233a93272165b9",
             "cmake_options": [
                 "-DENABLE_OPT=OFF"
             ],
