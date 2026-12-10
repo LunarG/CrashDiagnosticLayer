@@ -30267,6 +30267,80 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceLinearColorAt
     return os;
 }
 
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceApplicationDriverStateFeaturesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "applicationDriverState";
+    // applicationDriverState -> Field -> VkBool32
+    os << YAML::Value << t.applicationDriverState;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceApplicationDriverStatePropertiesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "driverStateCompatUUID";
+    // driverStateCompatUUID -> Field -> FixedArray(uint8_t)
+    {
+        os << YAML::Value;
+        {
+            os << YAML::Comment("uint8_t");
+            os << YAML::BeginSeq;
+            for (uint64_t i = 0; i < uint64_t(VK_UUID_SIZE); ++i) {
+                os << t.driverStateCompatUUID[i];
+            }  // for i
+            os << YAML::EndSeq;
+        }
+    }
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkApplicationDriverStateRestoreInfoNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "restoreDataSize";
+    // restoreDataSize -> Field -> size_t
+    os << YAML::Value << t.restoreDataSize;
+    os << YAML::Key << "pRestoreData";
+    if (t.restoreDataSize == 0) {
+        os << YAML::Value << "nullptr";
+    } else {
+        os << YAML::Value << YAML::BeginSeq;
+        {
+            const uint8_t *p = (const uint8_t *)t.pRestoreData;
+            for (uint64_t i = 0; i < t.restoreDataSize; ++i) {
+                os << crash_diagnostic_layer::Uint8ToStr(p[i]);
+            }
+        }
+        os << YAML::EndSeq;
+    }
+    os << YAML::EndMap;
+    return os;
+}
+
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
@@ -37514,6 +37588,207 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkYcbcrImageMipmapsImageForma
     return os;
 }
 
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "videoEncodeDownsampledPictures";
+    // videoEncodeDownsampledPictures -> Field -> VkBool32
+    os << YAML::Value << t.videoEncodeDownsampledPictures;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPicturesCapabilitiesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "flags";
+    // flags -> Field -> VkVideoEncodeDownsampledPicturesCapabilityFlagsNV
+    os << YAML::Value << t.flags;
+    os << YAML::Key << "supportedReferenceSources";
+    // supportedReferenceSources -> Field -> VkVideoEncodeDownsampledReferenceSourceFlagsNV
+    os << YAML::Value << t.supportedReferenceSources;
+    os << YAML::Key << "minEncodeInputCodedExtent";
+    // minEncodeInputCodedExtent -> Field -> VkExtent2D
+    os << YAML::Value << t.minEncodeInputCodedExtent;
+    os << YAML::Key << "supportedDownsampleFactors";
+    // supportedDownsampleFactors -> Field -> VkVideoEncodeDownsampleFactorFlagsNV
+    os << YAML::Value << t.supportedDownsampleFactors;
+    os << YAML::Key << "requiredComponents";
+    // requiredComponents -> Field -> VkVideoEncodeDownsampledPictureComponentFlagsNV
+    os << YAML::Value << t.requiredComponents;
+    os << YAML::Key << "downsampledPictureGranularity";
+    // downsampledPictureGranularity -> Field -> VkExtent2D
+    os << YAML::Value << t.downsampledPictureGranularity;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "prefersDownsampledPictures";
+    // prefersDownsampledPictures -> Field -> VkBool32
+    os << YAML::Value << t.prefersDownsampledPictures;
+    os << YAML::Key << "preferredReferenceSource";
+    // preferredReferenceSource -> Field -> VkVideoEncodeDownsampledReferenceSourceFlagBitsNV
+    os << YAML::Value << t.preferredReferenceSource;
+    os << YAML::Key << "usedDownsampleFactors";
+    // usedDownsampleFactors -> Field -> VkVideoEncodeDownsampleFactorFlagsNV
+    os << YAML::Value << t.usedDownsampleFactors;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPicturesInfoNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "downsampleFactors";
+    // downsampleFactors -> Field -> VkVideoEncodeDownsampleFactorFlagsNV
+    os << YAML::Value << t.downsampleFactors;
+    os << YAML::Key << "downsampledInputPictureCount";
+    // downsampledInputPictureCount -> Field -> uint32_t
+    os << YAML::Value << t.downsampledInputPictureCount;
+    os << YAML::Key << "pDownsampledInputPictures";
+    // pDownsampledInputPictures -> Field -> ConstDynamicArray(VkVideoPictureResourceInfoKHR)
+    if (t.downsampledInputPictureCount == 0) {
+        os << YAML::Value << "nullptr";
+    } else {
+        os << YAML::Value;
+        {
+            os << YAML::Comment("VkVideoPictureResourceInfoKHR");
+            os << YAML::BeginSeq;
+            for (uint64_t i = 0; i < uint64_t(t.downsampledInputPictureCount); ++i) {
+                os << t.pDownsampledInputPictures[i];
+            }  // for i
+            os << YAML::EndSeq;
+        }
+    }
+    os << YAML::Key << "filterClass";
+    // filterClass -> Field -> VkVideoEncodeDownsamplingFilterClassNV
+    os << YAML::Value << t.filterClass;
+    os << YAML::Key << "referenceSource";
+    // referenceSource -> Field -> VkVideoEncodeDownsampledReferenceSourceFlagBitsNV
+    os << YAML::Value << t.referenceSource;
+    os << YAML::Key << "components";
+    // components -> Field -> VkVideoEncodeDownsampledPictureComponentFlagsNV
+    os << YAML::Value << t.components;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "downsampleFactors";
+    // downsampleFactors -> Field -> VkVideoEncodeDownsampleFactorFlagsNV
+    os << YAML::Value << t.downsampleFactors;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPictureImageCreateInfoNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "downsampleFactors";
+    // downsampleFactors -> Field -> VkVideoEncodeDownsampleFactorFlagsNV
+    os << YAML::Value << t.downsampleFactors;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "videoEncodeRateLimitedQuantizationMap";
+    // videoEncodeRateLimitedQuantizationMap -> Field -> VkBool32
+    os << YAML::Value << t.videoEncodeRateLimitedQuantizationMap;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "rateLimitedDeltaFlags";
+    // rateLimitedDeltaFlags -> Field -> VkVideoEncodeRateLimitedQuantizationMapFlagsNV
+    os << YAML::Value << t.rateLimitedDeltaFlags;
+    os << YAML::EndMap;
+    return os;
+}
+
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeRateLimitedQuantizationMapInfoNV &t) {
+    os << YAML::BeginMap;
+    os << YAML::Key << "sType";
+    // sType -> Field -> VkStructureType
+    os << YAML::Value << t.sType;
+    os << YAML::Key << "pNext";
+    // pNext -> Field -> ConstNextPtr(void)
+    os << YAML::Value << YAML::BeginSeq;
+    PrintNextPtr(os, t.pNext);
+    os << YAML::EndSeq;
+    os << YAML::Key << "rateLimited";
+    // rateLimited -> Field -> VkBool32
+    os << YAML::Value << t.rateLimited;
+    os << YAML::EndMap;
+    return os;
+}
+
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE &t) {
     os << YAML::BeginMap;
     os << YAML::Key << "sType";
@@ -41574,6 +41849,15 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV:
             os << *reinterpret_cast<const VkPhysicalDeviceLinearColorAttachmentFeaturesNV *>(pStruct);
             break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV:
+            os << *reinterpret_cast<const VkPhysicalDeviceApplicationDriverStateFeaturesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV:
+            os << *reinterpret_cast<const VkPhysicalDeviceApplicationDriverStatePropertiesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV:
+            os << *reinterpret_cast<const VkApplicationDriverStateRestoreInfoNV *>(pStruct);
+            break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_COMPRESSION_CONTROL_SWAPCHAIN_FEATURES_EXT:
             os << *reinterpret_cast<const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT *>(pStruct);
             break;
@@ -42441,6 +42725,33 @@ YAML::Emitter &PrintVkStruct(YAML::Emitter &os, const VkStruct *pStruct) {
             break;
         case VK_STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV:
             os << *reinterpret_cast<const VkYcbcrImageMipmapsImageFormatPropertiesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV:
+            os << *reinterpret_cast<const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV:
+            os << *reinterpret_cast<const VkVideoEncodeDownsampledPicturesCapabilitiesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV:
+            os << *reinterpret_cast<const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV:
+            os << *reinterpret_cast<const VkVideoEncodeDownsampledPicturesInfoNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV:
+            os << *reinterpret_cast<const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV:
+            os << *reinterpret_cast<const VkVideoEncodeDownsampledPictureImageCreateInfoNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV:
+            os << *reinterpret_cast<const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV:
+            os << *reinterpret_cast<const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV *>(pStruct);
+            break;
+        case VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV:
+            os << *reinterpret_cast<const VkVideoEncodeRateLimitedQuantizationMapInfoNV *>(pStruct);
             break;
         case VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE:
             os << *reinterpret_cast<const VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE *>(pStruct);
