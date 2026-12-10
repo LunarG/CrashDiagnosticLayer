@@ -272,6 +272,10 @@ void InitInstanceDispatchTable(VkInstance instance, PFN_vkGetInstanceProcAddr pa
     dt->GetPhysicalDeviceScreenPresentationSupportQNX = (PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX)pa(
         instance, "vkGetPhysicalDeviceScreenPresentationSupportQNX");
 #endif  // VK_USE_PLATFORM_SCREEN_QNX
+    dt->GetApplicationDriverStateDataNV =
+        (PFN_vkGetApplicationDriverStateDataNV)pa(instance, "vkGetApplicationDriverStateDataNV");
+    dt->RestoreApplicationDriverStateNV =
+        (PFN_vkRestoreApplicationDriverStateNV)pa(instance, "vkRestoreApplicationDriverStateNV");
     dt->GetPhysicalDeviceExternalTensorPropertiesARM = (PFN_vkGetPhysicalDeviceExternalTensorPropertiesARM)pa(
         instance, "vkGetPhysicalDeviceExternalTensorPropertiesARM");
     dt->GetPhysicalDeviceOpticalFlowImageFormatsNV =

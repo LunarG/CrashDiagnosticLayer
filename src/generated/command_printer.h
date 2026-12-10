@@ -439,6 +439,7 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkDataGraphPipelineNodeConnec
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkThrottleHintTypeSEC &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkNeuralAcceleratorStatisticsModeARM &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkImageTilingControlEXT &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsamplingFilterClassNV &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkHdrSmpteSt209450PowerPreferenceGOOGLE &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkBuildAccelerationStructureModeKHR &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkShaderGroupShaderKHR &t);
@@ -1738,6 +1739,9 @@ YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceRayTracingLin
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkAccelerationStructureGeometryLinearSweptSpheresDataNV &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkAccelerationStructureGeometrySpheresDataNV &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceLinearColorAttachmentFeaturesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceApplicationDriverStateFeaturesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceApplicationDriverStatePropertiesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkApplicationDriverStateRestoreInfoNV &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkImageViewSampleWeightCreateInfoQCOM &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceImageProcessingFeaturesQCOM &t);
@@ -2094,6 +2098,15 @@ YAML::Emitter &operator<<(YAML::Emitter &os,
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkBufferDeviceAddressAlignmentAllocateInfoVALVE &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkYcbcrImageMipmapsImageFormatPropertiesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPicturesCapabilitiesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPicturesInfoNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPicturesSessionCreateInfoNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeDownsampledPictureImageCreateInfoNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV &t);
+YAML::Emitter &operator<<(YAML::Emitter &os, const VkVideoEncodeRateLimitedQuantizationMapInfoNV &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkHdrSmpteSt209450GOOGLE &t);
 YAML::Emitter &operator<<(YAML::Emitter &os, const VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE &t);
